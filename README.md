@@ -1,38 +1,44 @@
 # NEXUS
 
-Friendly AI assistant for Telegram, powered by Python, aiogram, and the OpenAI API.
+NEXUS is a Telegram personal assistant prototype. Version 0.2 works without a paid AI API.
 
-## Version 0.1
+## Features
 
-- Friendly Russian-language assistant personality.
-- Telegram commands: `/start`, `/help`, and `/reset`.
-- Short per-user conversation context stored in memory.
-- API credentials are read from environment variables, never from source code.
+- Telegram commands and a quick-action keyboard.
+- Personal notes: add, list, delete.
+- Tasks: add, list, mark complete, delete.
+- Per-user display name setting.
+- Per-user recent message history.
+- Data stored locally in SQLite and kept across bot restarts.
 
 ## Requirements
 
 - Python 3.10 or newer.
 - A Telegram bot token from [@BotFather](https://t.me/BotFather).
-- An OpenAI API key from the [OpenAI Platform](https://platform.openai.com/api-keys).
 
-## Setup
+## Setup in GitHub Codespaces
 
-1. Install dependencies:
+1. Add a Codespaces secret named `TELEGRAM_BOT_TOKEN` and grant access to this repository.
+2. Install dependencies:
 
    `python -m pip install -r requirements.txt`
-
-2. Add these environment variables using your development environment's Secrets:
-   - `TELEGRAM_BOT_TOKEN`
-   - `OPENAI_API_KEY`
-   - Optional: `OPENAI_MODEL` (defaults to `gpt-4o-mini`)
 
 3. Start the bot:
 
    `python -m bot.main`
 
+## Commands
+
+- `/start`, `/help` — start and help.
+- `/note text`, `/notes`, `/delnote ID` — manage notes.
+- `/task text`, `/tasks`, `/done ID`, `/deltask ID` — manage tasks.
+- `/name name`, `/settings` — personal settings.
+- `/history`, `/clearhistory` — recent message history.
+
 ## Important notes
 
-- Never commit real tokens or API keys to GitHub.
-- Conversation history is stored in RAM and is cleared when the bot restarts.
-- The bot uses Telegram long polling, so the process must remain running.
-- OpenAI API usage may cost money. Check account pricing and limits before enabling it.
+- No OpenAI key or paid AI API is required in this version.
+- Never commit real tokens to GitHub.
+- The SQLite database is stored as `nexus.db` in the Codespace workspace. Back it up if you need to preserve data beyond the Codespaces lifecycle.
+- Codespaces has usage limits; stop the Codespace when you are not using it.
+- This version does not generate free-form AI answers yet. It provides working personal-assistant tools without external AI costs.
